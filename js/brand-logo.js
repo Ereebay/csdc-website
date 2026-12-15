@@ -220,8 +220,6 @@
     if (!stage) return { triggerIgnition: null };
     const frame = stage.closest('.fused-hero-frame');
     const heroSection = stage.closest('.hero');
-    const pauseBtn = document.getElementById('pause-disc');
-    const replayIgnBtn = document.getElementById('replay-ignition');
 
     const rig = document.createElement('div');
     rig.className = 'parallax-rig';
@@ -336,11 +334,7 @@
     const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
       frame?.classList.remove('is-entering');
-      frame?.classList.add('is-ambient', 'is-paused');
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', 'true');
-        pauseBtn.textContent = '▶';
-      }
+      frame?.classList.add('is-ambient');
       return { triggerIgnition: () => {} };
     }
 
@@ -354,13 +348,9 @@
     function triggerIgnition() {
       if (!frame) return;
       if (ambientTimer) clearTimeout(ambientTimer);
-      frame.classList.remove('is-entering', 'is-ambient', 'is-paused');
+      frame.classList.remove('is-entering', 'is-ambient');
       heroSection?.classList.remove('is-entering');
       resetParallax();
-      if (pauseBtn) {
-        pauseBtn.setAttribute('aria-pressed', 'false');
-        pauseBtn.textContent = '❚❚';
-      }
       void frame.offsetWidth;
       frame.classList.add('is-entering');
       heroSection?.classList.add('is-entering');
@@ -371,19 +361,6 @@
     }
 
     if (frame) {
-      if (pauseBtn) {
-        pauseBtn.addEventListener('click', () => {
-          const paused = frame.classList.toggle('is-paused');
-          pauseBtn.setAttribute('aria-pressed', String(paused));
-          pauseBtn.textContent = paused ? '▶' : '❚❚';
-          if (paused) resetParallax();
-        });
-      }
-
-      if (replayIgnBtn) {
-        replayIgnBtn.addEventListener('click', triggerIgnition);
-      }
-
       stage.addEventListener('click', triggerIgnition);
       stage.addEventListener('keydown', ev => {
         if (ev.key === ' ' || ev.key === 'Enter') {
@@ -393,7 +370,7 @@
       });
 
       frame.addEventListener('pointermove', ev => {
-        if (frame.classList.contains('is-paused') || !frame.classList.contains('is-ambient')) return;
+        if (!frame.classList.contains('is-ambient')) return;
         const rect = frame.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
         const nx = Math.max(-1, Math.min(1, ((ev.clientX - rect.left) / rect.width - 0.5) * 2));
@@ -414,13 +391,9 @@
     injectDefs();
     hydrateBrandMarks();
     const heroCtrl = initHeroLogoStage();
-    const curtainCtrl = initBootCurtain(() => {
+    initBootCurtain(() => {
       heroCtrl?.triggerIgnition?.();
     });
-    const replayBootBtn = document.getElementById('replay-boot');
-    if (replayBootBtn && curtainCtrl?.replay) {
-      replayBootBtn.addEventListener('click', curtainCtrl.replay);
-    }
   }
 
   window.CSDCBrandLogo = Object.freeze({ PATHS, buildLockupSvg });
