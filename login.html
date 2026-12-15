@@ -1,3 +1,70 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登录 | CSDC</title><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/auth.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script><script src="js/supabase-config.js" defer></script><script src="js/auth.js" defer></script><link rel="stylesheet" href="css/site-nav.css">
-<script src="js/site-nav.js" defer></script>
-</head><body><header class="site-header"><a class="brand" href="index.html"><span>CSDC<small>Community Simulated Drift Competition</small></span></a><a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a></header><main class="auth-shell"><section class="auth-panel"><p class="eyebrow">WELCOME BACK</p><h1>登录 CSDC</h1><p class="auth-lead">请使用注册邮箱和密码登录。未通过管理员审核的账号可查看审核状态。</p><p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p><form id="login-form" class="auth-form"><label class="auth-field">邮箱<input id="login-email" type="email" autocomplete="email" required></label><label class="auth-field">密码<input id="login-password" type="password" autocomplete="current-password" required></label><button class="auth-submit" type="submit">登录</button></form><section class="auth-resend" aria-labelledby="resend-heading"><h2 id="resend-heading">没有收到验证邮件？</h2><p>如果注册邮件未送达，可以使用原注册邮箱重新请求验证邮件。请先检查垃圾邮件文件夹。</p><form id="resend-form" class="auth-form"><label class="auth-field">注册邮箱<input id="resend-email" type="email" autocomplete="email" required placeholder="请输入注册时使用的邮箱"></label><button id="resend-button" class="auth-submit auth-resend-button" type="submit">重新发送验证邮件</button></form><p id="resend-message" class="auth-message" role="status" aria-live="polite" hidden></p></section><p class="auth-alt"><a href="forgot-password.html">忘记密码？</a></p><p class="auth-alt">还没有账号？<a href="register.html">立即注册</a></p></section></main><footer class="site-footer"><a class="footer-brand" href="index.html">CSDC</a><p>Community Simulated Drift Competition</p></footer></body></html>
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="登录 CSDC 账号，管理车号申请、分站报名与个人资料。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <title>登录｜CSDC</title>
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <link rel="stylesheet" href="css/auth.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.0" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-shell">
+    <section class="auth-panel">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>登录 CSDC</h1>
+      <p class="auth-lead">请使用注册邮箱和密码登录。未通过管理员审核的账号可查看审核状态。</p>
+      <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+
+      <form id="login-form" class="auth-form">
+        <label class="auth-field">邮箱<input id="login-email" type="email" autocomplete="email" required></label>
+        <label class="auth-field">密码<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="auth-submit" type="submit">登录</button>
+      </form>
+
+      <section class="auth-resend" aria-labelledby="resend-heading">
+        <h2 id="resend-heading">没有收到验证邮件？</h2>
+        <p>如果注册邮件未送达，可以使用原注册邮箱重新请求验证邮件。请先检查垃圾邮件文件夹。</p>
+        <form id="resend-form" class="auth-form">
+          <label class="auth-field">注册邮箱<input id="resend-email" type="email" autocomplete="email" required placeholder="请输入注册时使用的邮箱"></label>
+          <button id="resend-button" class="auth-submit auth-resend-button" type="submit">重新发送验证邮件</button>
+        </form>
+        <p id="resend-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <p class="auth-alt"><a href="forgot-password.html">忘记密码？</a></p>
+      <p class="auth-alt">还没有账号？<a href="register.html">立即注册</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>Community Simulated Drift Competition · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="register.html">创建账号</a>
+        <a href="forgot-password.html">找回密码</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

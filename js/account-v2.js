@@ -63,9 +63,8 @@
   }
   async function init() {
     if (!$('driver-status')) return;
-    const config = window.CSDC_SUPABASE_URL && window.CSDC_SUPABASE_PUBLISHABLE_KEY;
-    if (!config || !window.supabase?.createClient) { show('driver-status','Supabase 未配置或未加载'); return; }
-    const client = window.CSDCAuth?.client || window.supabase.createClient(window.CSDC_SUPABASE_URL, window.CSDC_SUPABASE_PUBLISHABLE_KEY);
+    const client = window.getCSDCSupabaseClient?.() || window.CSDCAuth?.client;
+    if (!client) { show('driver-status','Supabase 未配置或未加载'); return; }
     const {data:auth,error:authError} = await client.auth.getUser();
     if (authError || !auth?.user) return;
     const user = auth.user;

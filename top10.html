@@ -1,126 +1,48 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CSDC 年度车手 TOP 10 荣誉榜，记录各赛季官方车手排名与年度积分。">
-  <title>年度车手 TOP 10 | CSDC</title>
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .top10-intro { max-width: 760px; }
-    .top10-year-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0; }
-    .top10-year-tab { border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.04); color:inherit; border-radius:8px; padding:10px 18px; cursor:pointer; font:inherit; transition:.2s ease; }
-    .top10-year-tab:hover, .top10-year-tab[aria-pressed="true"] { background:#b91c1c; border-color:#b91c1c; color:#fff; }
-    .top10-status { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border-radius:999px; background:rgba(255,255,255,.07); color:inherit; font-size:.86rem; }
-    .top10-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#d5a943; display:inline-block; }
-    .top10-status.is-final::before { background:#36b37e; }
-    .top10-podium { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:24px 0 30px; align-items:stretch; }
-    .top10-podium-card { border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:24px 16px; text-align:center; background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025)); min-width:0; }
-    .top10-podium-card.first { border-color:rgba(218,177,67,.65); transform:translateY(-8px); }
-    .top10-rank-medal { display:inline-flex; width:42px; height:42px; align-items:center; justify-content:center; border-radius:50%; font-weight:800; margin-bottom:12px; background:rgba(255,255,255,.1); }
-    .first .top10-rank-medal { background:#d7ad45; color:#171717; }
-    .second .top10-rank-medal { background:#bfc5cc; color:#171717; }
-    .third .top10-rank-medal { background:#b9825c; color:#171717; }
-    .top10-driver-name { font-size:1.1rem; font-weight:750; overflow-wrap:anywhere; margin:5px 0 10px; }
-    .top10-points { font-size:1.25rem; font-weight:800; }
-    .top10-points-label { font-size:.8rem; opacity:.7; margin-top:3px; }
-    .top10-driver-list { display:grid; gap:12px; }
-    .top10-driver-card { border:1px solid rgba(255,255,255,.12); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.025); }
-    .top10-driver-summary { display:grid; grid-template-columns:72px minmax(0,1fr) auto auto; align-items:center; gap:16px; padding:18px 20px; cursor:pointer; list-style:none; }
-    .top10-driver-summary::-webkit-details-marker { display:none; }
-    .top10-driver-summary::marker { content:""; }
-    .top10-driver-summary:hover { background:rgba(255,255,255,.035); }
-    .top10-driver-rank { font-size:1.25rem; font-weight:850; color:#f0f0f0; }
-    .top10-driver-summary-name { font-weight:750; overflow-wrap:anywhere; }
-    .top10-driver-summary-points { font-weight:800; font-variant-numeric:tabular-nums; text-align:right; }
-    .top10-driver-summary-points small { display:block; font-size:.75rem; opacity:.65; font-weight:500; }
-    .top10-expand-label { color:#e8a09b; font-size:.85rem; white-space:nowrap; }
-    .top10-expand-label::after { content:"＋"; margin-left:8px; }
-    .top10-driver-card[open] .top10-expand-label::after { content:"－"; }
-    .top10-equipment { border-top:1px solid rgba(255,255,255,.1); padding:22px; }
-    .top10-equipment-intro { margin:0 0 18px; color:rgba(255,255,255,.65); font-size:.9rem; line-height:1.7; }
-    .top10-equipment-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-    .top10-equipment-section { min-width:0; border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:16px; background:rgba(0,0,0,.12); }
-    .top10-equipment-section h4 { margin:0 0 12px; font-size:1rem; }
-    .top10-equipment-fields { display:grid; grid-template-columns:minmax(82px,auto) minmax(0,1fr); gap:8px 12px; margin:0; font-size:.88rem; line-height:1.6; }
-    .top10-equipment-fields dt { color:rgba(255,255,255,.58); }
-    .top10-equipment-fields dd { margin:0; overflow-wrap:anywhere; }
-    .top10-equipment-description { margin:12px 0 0; color:rgba(255,255,255,.78); font-size:.88rem; line-height:1.7; white-space:pre-line; }
-    .top10-equipment-images { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
-    .top10-equipment-image { margin:0; min-width:0; }
-    .top10-equipment-image img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; border:1px solid rgba(255,255,255,.12); }
-    .top10-equipment-image figcaption { margin-top:6px; font-size:.78rem; color:rgba(255,255,255,.62); overflow-wrap:anywhere; }
-    .top10-equipment-empty { padding:14px; border:1px dashed rgba(255,255,255,.16); border-radius:8px; color:rgba(255,255,255,.62); font-size:.88rem; line-height:1.7; }
-    .top10-equipment-updated { margin-top:14px; font-size:.78rem; color:rgba(255,255,255,.48); }
-    .top10-empty { padding:30px 22px; border:1px dashed rgba(255,255,255,.22); border-radius:12px; margin:22px 0; }
-    .top10-empty h3 { margin-top:0; }
-    .top10-empty p { margin-bottom:0; opacity:.78; line-height:1.7; }
-    .top10-note { font-size:.88rem; opacity:.72; margin-top:14px; line-height:1.7; }
-    @media(max-width:640px) {
-      .top10-podium { gap:8px; }
-      .top10-podium-card { padding:17px 8px; }
-      .top10-podium-card.first { transform:none; }
-      .top10-rank-medal { width:34px; height:34px; }
-      .top10-driver-name { font-size:.95rem; }
-      .top10-points { font-size:1.05rem; }
-      .top10-year-tab { padding:9px 13px; }
-      .top10-driver-summary { grid-template-columns:32px minmax(0,1fr) auto auto; gap:10px; padding:15px 12px; }
-      .top10-driver-rank { font-size:1.05rem; }
-      .top10-driver-summary-points { font-size:.9rem; }
-      .top10-expand-label { font-size:0; }
-      .top10-expand-label::after { font-size:1rem; margin-left:0; }
-      .top10-equipment { padding:14px; }
-      .top10-equipment-grid { grid-template-columns:1fr; }
-      .top10-equipment-images { grid-template-columns:repeat(2,minmax(0,1fr)); }
-      .top10-equipment-fields { grid-template-columns:85px minmax(0,1fr); }
-    }
-  </style>
-  <link rel="stylesheet" href="css/auth.css">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="CSDC 年度车手 TOP 10 荣誉榜，记录各赛季官方车手排名、年度积分与设备调校档案。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <title>年度车手 TOP 10｜CSDC</title>
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <link rel="stylesheet" href="css/top10.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.0" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
-<link rel="stylesheet" href="css/site-nav.css">
-<script src="js/site-nav.js" defer></script>
+  <script src="js/top10-data.js" defer></script>
+  <script src="js/top10-page.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
   <header class="site-header">
-    <div class="container">
-      <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="CSDC 首页">
-          <span>CSDC</span>
-        </a>
-        <button class="menu-toggle" aria-label="打开导航菜单" aria-expanded="false" type="button">
-          <span></span><span></span><span></span>
-        </button>
-        <nav class="nav" aria-label="主导航">
-          <a href="index.html">首页</a>
-          <a href="drivers.html">车手列表</a>
-          <a href="schedule.html">赛程安排</a><a href="resources.html">资源下载</a>
-          
-          <a href="top10.html" aria-current="page">年度车手 TOP 10</a>
-          <a href="sponsors.html">赞助商</a>
-          <a href="history.html">赛事历史</a>
-          <a href="organization.html">赛会介绍</a>
-          <a href="news.html">公告与新闻</a>
-        </nav>
-        <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
-      </div>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="page-hero">
-      <div class="container">
+      <div class="wrap">
         <div class="top10-intro">
           <p class="eyebrow">CSDC · DRIVER HONORS · EST. 2022</p>
           <h1>年度车手 <span>TOP 10</span></h1>
-          <p>致敬每一位在赛道上留下成绩的车手。查看各赛季官方年度排名与总积分。</p>
+          <p>致敬每一位在赛道上留下成绩的车手。查看各赛季官方年度排名、总积分与设备档案。</p>
         </div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container">
+      <div class="wrap">
         <div class="section-heading">
           <div>
             <p class="eyebrow">SEASON RANKING</p>
@@ -141,198 +63,23 @@
             <p>该年度的官方车手排名尚未录入。待核实官方成绩后，将在这里展示年度前三名荣誉卡片及完整 TOP 10 积分榜。</p>
           </div>
         </div>
+
         <p class="top10-note" id="top10-data-notice" role="status"></p>
         <p class="top10-note">排名与积分以该年度官方最终成绩为准，尚未核实的数据不会显示为正式排名。车手设备请以最新更新的档案为准。<br>同一位车手在不同年度的设备档案共用一份最新审核通过的资料；待审核的修改不会公开。</p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>© CSDC · Community / Championship Website</p>
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>神力科莎虚拟漂移赛事 · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="schedule.html">赛程安排</a>
+        <a href="drivers.html">车手列表</a>
+        <a href="account.html">个人中心</a>
+      </div>
     </div>
   </footer>
-
-  <script src="js/top10-data.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const tabs = Array.from(document.querySelectorAll(".top10-year-tab"));
-      const title = document.getElementById("top10-section-title");
-      const status = document.getElementById("top10-status");
-      const content = document.getElementById("top10-content");
-      const allSeasons = Array.isArray(window.CSDCTop10Data) ? window.CSDCTop10Data : [];
-      const medalClasses = ["first", "second", "third"];
-      let databaseSeasons = null;
-      let databaseError = false;
-      let activeYear = '2024';
-
-      function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, function (char) {
-          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
-        });
-      }
-
-      function renderSeason(year) {
-        activeYear = String(year);
-        const season = (databaseSeasons || allSeasons).find(item => String(item.year) === String(year));
-        title.textContent = year + " 年度榜单";
-        tabs.forEach(tab => tab.setAttribute("aria-pressed", tab.dataset.year === String(year) ? "true" : "false"));
-
-        if (!season || season.status !== "final" || !Array.isArray(season.drivers) || season.drivers.length === 0) {
-          status.textContent = Number(year) === 2026 ? "成绩待更新" : "历史数据整理中";
-          status.classList.remove("is-final");
-          content.innerHTML = '<div class="top10-empty"><h3>' +
-            (Number(year) === 2026 ? "本赛季成绩待更新" : "历史成绩整理中") +
-            '</h3><p>该年度的官方车手排名尚未录入。待核实官方成绩后，将在这里展示年度前三名荣誉卡片及完整 TOP 10 积分榜。</p></div>';
-          return;
-        }
-
-        const drivers = season.drivers.slice().sort((a, b) => Number(a.rank) - Number(b.rank)).slice(0, 10);
-        status.textContent = "官方最终排名";
-        status.classList.add("is-final");
-
-        const podium = drivers
-  .filter(driver => Number(driver.rank) >= 1 && Number(driver.rank) <= 3)
-  .sort((a, b) => {
-    const order = { 2: 0, 1: 1, 3: 2 };
-    return order[Number(a.rank)] - order[Number(b.rank)];
-        });
-        
-        const podiumHTML = podium.length ? '<div class="top10-podium">' + podium.map(driver => {
-          const rank = Number(driver.rank);
-          const medalClass = medalClasses[rank - 1] || "";
-          return '<article class="top10-podium-card ' + medalClass + '">' +
-            '<div class="top10-rank-medal">' + rank + '</div>' +
-            '<div class="top10-driver-name">' + escapeHTML(driver.name || "待填写") + '</div>' +
-            '<div class="top10-points">' + escapeHTML(driver.points ?? "—") + '</div>' +
-            '<div class="top10-points-label">年度总积分</div></article>';
-        }).join("") + '</div>' : "";
-
-        function renderEquipmentSection(title, equipment, fields) {
-          const values = fields.map(field => {
-            const value = equipment && equipment[field.key];
-            if (value === undefined || value === null || String(value).trim() === "") return "";
-            return '<dt>' + escapeHTML(field.label) + '</dt><dd>' + escapeHTML(value) + '</dd>';
-          }).filter(Boolean);
-          const description = equipment && equipment.description
-            ? '<p class="top10-equipment-description">' + escapeHTML(equipment.description) + '</p>' : '';
-          const imageItems = equipment && Array.isArray(equipment.images) ? equipment.images : [];
-          const images = imageItems.map(image => {
-            if (!image || typeof image.src !== "string") return "";
-            const src = image.src.trim();
-            if (!src || /^(javascript|data):/i.test(src)) return "";
-            return '<figure class="top10-equipment-image"><img loading="lazy" src="' + escapeHTML(src) + '" alt="' + escapeHTML(image.alt || (title + '照片')) + '"><figcaption>' + escapeHTML(image.caption || title) + '</figcaption></figure>';
-          }).join("");
-          if (!values.length && !description && !images) return '';
-          return '<section class="top10-equipment-section"><h4>' + escapeHTML(title) + '</h4>' +
-            (values.length ? '<dl class="top10-equipment-fields">' + values.join('') + '</dl>' : '') +
-            description + (images ? '<div class="top10-equipment-images">' + images + '</div>' : '') + '</section>';
-        }
-
-        const equipmentCategories = [
-          { key: 'wheel', title: '基座与方向盘', fields: [
-            {key:'baseType',label:'基座类型'}, {key:'brand',label:'品牌'}, {key:'model',label:'型号'},
-            {key:'torque',label:'峰值扭矩'}, {key:'wheelModel',label:'方向盘型号'}
-          ]},
-          { key: 'pedals', title: '踏板', fields: [
-            {key:'brand',label:'品牌'}, {key:'model',label:'型号'}, {key:'type',label:'类型'},
-            {key:'loadCell',label:'负载传感器'}, {key:'clutch',label:'离合器配置'}
-          ]},
-          { key: 'shifterHandbrake', title: '排挡与手刹', fields: [
-            {key:'shifterBrand',label:'排挡品牌'}, {key:'shifterModel',label:'排挡型号'}, {key:'shifterType',label:'排挡类型'},
-            {key:'handbrakeBrand',label:'手刹品牌'}, {key:'handbrakeModel',label:'手刹型号'}, {key:'handbrakeType',label:'手刹类型'}
-          ]},
-          { key: 'pc', title: '电脑与显示设备', fields: [
-            {key:'gpu',label:'显卡'}, {key:'cpu',label:'处理器'}, {key:'memory',label:'内存'},
-            {key:'monitor',label:'显示器'}, {key:'displaySetup',label:'显示方案'}
-          ]},
-          { key: 'software', title: '游戏与软件设置', fields: [
-            {key:'game',label:'游戏'}, {key:'cmVersion',label:'CM 版本'}, {key:'cspVersion',label:'CSP 版本'},
-            {key:'wheelSoftware',label:'基座驱动'}, {key:'rotation',label:'转向角度'}, {key:'forceFeedback',label:'力反馈设置'}
-          ]}
-        ];
-
-        const driverCards = drivers.map(driver => {
-          // 只有数据库返回的已审核档案才公开；静态备用榜单不显示旧设备资料。
-          const equipment = databaseSeasons ? (driver.equipment || {}) : {};
-          const sections = equipmentCategories.map(category =>
-            renderEquipmentSection(category.title, equipment[category.key], category.fields)
-          ).filter(Boolean).join('');
-          const otherSettings = equipment.otherSettings
-            ? '<section class="top10-equipment-section"><h4>其他设置与说明</h4><p class="top10-equipment-description">' + escapeHTML(equipment.otherSettings) + '</p></section>' : '';
-          const updated = equipment.updatedAt
-            ? '<p class="top10-equipment-updated">资料更新：' + escapeHTML(equipment.updatedAt) + '</p>' : '';
-          const detailContent = sections || otherSettings
-            ? '<div class="top10-equipment-grid">' + sections + otherSettings + '</div>' + updated
-            : '<div class="top10-equipment-empty">这位车手尚未提供设备或调校资料。资料补充后，将在这里展示基座、踏板、排挡与手刹、电脑配置，以及 CM / CSP 和游戏内设置。</div>';
-          return '<details class="top10-driver-card"><summary class="top10-driver-summary">' +
-            '<span class="top10-driver-rank">#' + escapeHTML(driver.rank) + '</span>' +
-            '<span class="top10-driver-summary-name">' + escapeHTML(driver.name || "待填写") + '</span>' +
-            '<span class="top10-driver-summary-points">' + escapeHTML(driver.points ?? "—") + '<small>年度积分</small></span>' +
-            '<span class="top10-expand-label">查看设备</span></summary>' +
-            '<div class="top10-equipment"><p class="top10-equipment-intro">车手设备与调校档案 · 以下内容以车手实际提交的信息为准。</p>' +
-            detailContent + '</div></details>';
-        }).join('');
-
-        content.innerHTML = podiumHTML +
-          '<div class="top10-driver-list" aria-label="年度 TOP 10 车手及设备档案">' + driverCards + '</div>';
-      }
-
-      tabs.forEach(tab => tab.addEventListener("click", () => renderSeason(tab.dataset.year)));
-      renderSeason(2024);
-
-      async function loadPublicLeaderboard() {
-        try {
-          if (!window.supabase?.createClient || !window.CSDC_SUPABASE_URL || !window.CSDC_SUPABASE_PUBLISHABLE_KEY) {
-            throw new Error('Supabase 未初始化');
-          }
-          const client = window.supabase.createClient(window.CSDC_SUPABASE_URL, window.CSDC_SUPABASE_PUBLISHABLE_KEY);
-          const { data, error } = await client.rpc('top10_get_public_leaderboard');
-          if (error) throw error;
-          if (!Array.isArray(data)) throw new Error('榜单返回格式异常');
-          const seasons = new Map();
-          for (const row of data) {
-            const year = Number(row.season_year);
-            if (!Number.isInteger(year) || !Number.isInteger(Number(row.rank))) continue;
-            if (!seasons.has(year)) seasons.set(year, { year, status: 'final', drivers: [] });
-            const equipment = row.profile_data && typeof row.profile_data === 'object' && !Array.isArray(row.profile_data)
-              ? { ...row.profile_data } : {};
-            if (row.profile_updated_at) equipment.updatedAt = String(row.profile_updated_at).slice(0, 10);
-            seasons.get(year).drivers.push({
-              identityId: row.identity_id,
-              rank: Number(row.rank),
-              name: row.identity_name,
-              points: row.points,
-              equipment
-            });
-          }
-          // 数据库是唯一的正式资料来源；即使返回空数组，也不使用静态设备资料。
-          databaseSeasons = Array.from(seasons.values());
-          const years = new Set([...tabs.map(tab => Number(tab.dataset.year)), ...seasons.keys()]);
-          const tabHost = document.getElementById('top10-year-tabs');
-          tabHost.replaceChildren();
-          for (const year of [...years].sort((a, b) => a - b)) {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'top10-year-tab';
-            button.dataset.year = String(year);
-            button.textContent = String(year);
-            button.addEventListener('click', () => renderSeason(year));
-            tabHost.appendChild(button);
-          }
-          tabs.splice(0, tabs.length, ...tabHost.querySelectorAll('.top10-year-tab'));
-          renderSeason(activeYear);
-        } catch (error) {
-          databaseError = true;
-          console.warn('TOP10 数据库读取失败，使用静态排名备用显示：', error);
-          const note = document.getElementById('top10-data-notice');
-          if (note) note.textContent = '当前暂时无法连接最新设备档案，以下仅显示备用历史排名；设备资料暂不展示。';
-          renderSeason(activeYear);
-        }
-      }
-      loadPublicLeaderboard();
-
-    });
-  </script>
 </body>
 </html>

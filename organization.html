@@ -1,100 +1,125 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="了解CSDC赛会团队、裁判、导播及赛事工作人员。">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="了解 CSDC 赛会团队、裁判、导播、解说、MOD 研发与赛事归档人员分工。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <title>赛会介绍｜CSDC</title>
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .org-hero{position:relative;overflow:hidden}
-    .org-hero:after{content:"THE TEAM";position:absolute;right:-8px;bottom:-25px;color:rgba(255,255,255,.035);font-family:"Barlow Condensed",sans-serif;font-size:clamp(70px,15vw,180px);font-weight:900;line-height:1;pointer-events:none}
-    .org-hero .page-hero-inner{position:relative;z-index:1}
-    .org-content{max-width:var(--max);margin:0 auto;padding:54px 24px 80px}
-    .org-lead{max-width:780px;color:var(--muted);line-height:1.95;margin:12px 0 36px}
-    .org-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    .org-card{position:relative;min-height:210px;padding:25px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
-    .org-card:after{content:attr(data-number);position:absolute;right:13px;top:2px;font-family:"Barlow Condensed",sans-serif;font-size:82px;line-height:1;font-weight:900;color:rgba(255,255,255,.035);pointer-events:none}
-    .org-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:20px;border:1px solid rgba(232,58,50,.45);color:var(--accent);font-size:20px;font-weight:800}
-    .org-card h3{margin:0 0 9px;font-size:19px}
-    .org-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.85}
-    .org-role-label{display:inline-block;margin-top:18px;padding:5px 8px;border:1px solid var(--line);color:#a6a8ad;font-size:11px;letter-spacing:.04em}
-    .org-people{margin-top:48px}
-    .org-people-box{margin-top:18px;padding:24px;background:var(--panel);border:1px solid var(--line)}
-    .org-people-box h3{margin:0 0 8px;font-size:17px}
-    .org-people-box p{margin:0;color:var(--muted);line-height:1.9;font-size:14px}
-    .org-note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.8}
-    @media(max-width:650px){.org-content{padding:36px 20px 58px}.org-grid{grid-template-columns:1fr}.org-card{min-height:0;padding:21px}.org-card:after{font-size:70px}.org-people-box{padding:18px}}
-  </style>
-  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <link rel="stylesheet" href="css/organization.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.0" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
-<link rel="stylesheet" href="css/site-nav.css">
-<script src="js/site-nav.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
   <header class="site-header">
-    <a class="brand" href="index.html"><span>CSDC<small>Community Simulated Drift Competition</small></span></a>
-    <button class="menu-toggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
-    <nav class="nav"><a href="index.html">首页</a><a href="drivers.html">车手列表</a><a href="schedule.html">赛程安排</a><a href="resources.html">资源下载</a><a href="sponsors.html">赞助商</a>
-          <a href="top10.html">年度车手 TOP 10</a><a href="news.html">公告与新闻</a><a href="history.html">赛事历史</a><a class="active" href="organization.html">赛会介绍</a></nav>
-    <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    </div>
   </header>
-  <main>
-    <section class="page-hero org-hero">
-      <div class="page-hero-inner">
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
         <p class="eyebrow">CSDC · BEHIND THE EVENT</p>
         <h1>赛会<span>介绍</span></h1>
         <p>一场赛事的顺利呈现，离不开每一个岗位的协作与付出。</p>
       </div>
     </section>
-    <section class="org-content">
-      <div class="section-heading"><div><p class="eyebrow">THE PEOPLE BEHIND CSDC</p><h2>幕后团队</h2></div></div>
-      <p class="org-lead">从赛场规则的执行，到比赛画面的制作与播出，赛会团队共同保障赛事的公平性、流畅度与观赏体验。这里将介绍各个岗位的工作内容与团队成员。</p>
-      <div class="org-grid">
-        <article class="org-card" data-number="01"><div class="org-icon">判</div><h3>裁判团队</h3>
-          <p>负责比赛规则的执行、赛况判定及相关争议的处理与解释，维护赛事秩序与公平竞争环境。
-          <br>裁判团队：CONON、安心
-        </p><span class="org-role-label">STEWARDING · 裁判与判罚</span></article>
-        <article class="org-card" data-number="02"><div class="org-icon">导</div><h3>导播团队</h3>
-          <p>负责直播画面的选择与切换、赛事流程衔接和现场视听内容的呈现。
-          <br>导播团队：小黑
-          </p><span class="org-role-label">BROADCAST · 画面与直播</span></article>
-        <article class="org-card" data-number="03"><div class="org-icon">播</div><h3>解说团队</h3>
-          <p>负责比赛讲解、赛况信息传达和观赛氛围营造，让观众更好地理解赛事进程。
-          <br>解说团队：小小yukes、安心、郁老师
-          </p><span class="org-role-label">COMMENTARY · 解说与信息</span></article>
-        <article class="org-card" data-number="04"><div class="org-icon">模</div><h3>MOD团队</h3>
-          <p>负责赛事所需的专属MOD制作，保障赛道和车辆数据对标国际赛事规格。
-          <br>技术团队：木木（HenTaiMU）、Bilibili@逮到一个迈凯伦（McLaren）
-          </p><span class="org-role-label">MODIFICATION · MOD制作</span></article>
-        <article class="org-card" data-number="05"><div class="org-icon">宣</div><h3>赛事宣传</h3>
-          <p>负责赛事摄影、赛事宣传相关的工作，使赛事更具知名度。
-          <br>宣传团队：JK、斋
-          </p><span class="org-role-label">PROPAGANDA · 摄影与宣传</span></article>
-        <article class="org-card" data-number="06"><div class="org-icon">档</div><h3>资料归档</h3>
-          <p>负责全部赛事资料的整理与归档工作，在留存赛事的发展历史的同时实现神力科莎漂移竞技文化的长效沉淀。
-          <br>归档团队：郁老师
-          </p><span class="org-role-label">FILES · 资料归档</span></article>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE PEOPLE BEHIND CSDC</p>
+            <h2>幕后团队</h2>
+          </div>
+        </div>
+
+        <p class="org-lead">从赛场规则的执行，到比赛画面的制作与播出，赛会团队共同保障赛事的公平性、流畅度与观赏体验。这里介绍各个岗位的工作内容与团队成员。</p>
+
+        <div class="org-grid">
+          <article class="org-card" data-number="01">
+            <div class="org-icon">判</div>
+            <h3>裁判团队</h3>
+            <p>负责比赛规则的执行、赛况判定及相关争议的处理与解释，维护赛事秩序与公平竞争环境。<br>裁判团队：CONON、安心</p>
+            <span class="org-role-label">STEWARDING · 裁判与判罚</span>
+          </article>
+
+          <article class="org-card" data-number="02">
+            <div class="org-icon">导</div>
+            <h3>导播团队</h3>
+            <p>负责直播画面的选择与切换、赛事流程衔接和现场视听内容的呈现。<br>导播团队：小黑</p>
+            <span class="org-role-label">BROADCAST · 画面与直播</span>
+          </article>
+
+          <article class="org-card" data-number="03">
+            <div class="org-icon">播</div>
+            <h3>解说团队</h3>
+            <p>负责比赛讲解、赛况信息传达和观赛氛围营造，让观众更好地理解赛事进程。<br>解说团队：小小yukes、安心、郁老师</p>
+            <span class="org-role-label">COMMENTARY · 解说与信息</span>
+          </article>
+
+          <article class="org-card" data-number="04">
+            <div class="org-icon">模</div>
+            <h3>MOD团队</h3>
+            <p>负责赛事所需的专属MOD制作，保障赛道和车辆数据对标国际赛事规格。<br>技术团队：木木（HenTaiMU）、Bilibili@逮到一个迈凯伦（McLaren）</p>
+            <span class="org-role-label">MODIFICATION · MOD制作</span>
+          </article>
+
+          <article class="org-card" data-number="05">
+            <div class="org-icon">宣</div>
+            <h3>赛事宣传</h3>
+            <p>负责赛事摄影、赛事宣传相关的工作，使赛事更具知名度。<br>宣传团队：JK、斋哥</p>
+            <span class="org-role-label">MEDIA &amp; PROMOTION · 摄影与宣传</span>
+          </article>
+
+          <article class="org-card" data-number="06">
+            <div class="org-icon">档</div>
+            <h3>资料归档</h3>
+            <p>负责全部赛事资料的整理与归档工作，在留存赛事的发展历史的同时实现神力科莎漂移竞技文化的长效沉淀。<br>归档团队：郁老师</p>
+            <span class="org-role-label">ARCHIVE · 资料归档</span>
+          </article>
+        </div>
+
+        <section class="org-people">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MEET THE CREW</p>
+              <h2>认识赛会成员</h2>
+            </div>
+          </div>
+          <div class="org-people-box">
+            <h3>赛会成员一览（顺序不分先后）</h3>
+            <p>安心、CONON、小黑、郁老师、JK、斋哥、小小yukes、木木（HenTaiMU）、McLaren</p>
+          </div>
+        </section>
+
+        <p class="org-note">注：有赛会成员增加或删减需求请联系 V：itz4Card。</p>
       </div>
-      <section class="org-people">
-        <div class="section-heading"><div><p class="eyebrow">MEET THE CREW</p><h2>认识赛会成员</h2></div></div>
-        <div class="org-people-box"><h3>赛会成员一览（顺序不分先后）</h3><p>
-          安心、CONON、小黑、郁老师、JK、斋哥、小小yukes、木木（HenTaiMU）
-        </p></div>
-      </section>
-      <p class="org-note">注：有赛会成员增加或删减需求请联系V：itz4Card。</p>
     </section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="index.html">CSDC<span> / </span></a><p>神力科莎虚拟漂移赛事 · 非官方社区赛事项目</p><span>© 2022 CSDC</span></footer>
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.nav');
-    if (toggle && nav) toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-  </script>
+
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>神力科莎虚拟漂移赛事 · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="history.html">赛事历史</a>
+        <a href="sponsors.html">赞助商</a>
+        <a href="drivers.html">车手列表</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

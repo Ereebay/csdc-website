@@ -1,29 +1,68 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CSDC 赛事赞助商与官方合作伙伴">
-  <title>赞助商与合作伙伴｜CSDC</title><link rel="stylesheet" href="css/style.css">
-  <script src="js/data.js" defer></script><script src="js/app.js" defer></script>
-  <link rel="stylesheet" href="css/auth.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="CSDC 赛事赞助商与官方合作伙伴名录。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <title>赞助商与合作伙伴｜CSDC</title>
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.0" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
-<link rel="stylesheet" href="css/site-nav.css">
-<script src="js/site-nav.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js?v=2.1" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
   <header class="site-header">
-    <a class="brand" href="index.html"><span>CSDC<small>Community Simulated Drift Competition</small></span></a>
-    <button class="menu-toggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
-    <nav class="nav"><a href="index.html">首页</a><a href="drivers.html">车手列表</a><a href="schedule.html">赛程安排</a><a href="resources.html">资源下载</a><a class="active" href="sponsors.html">赞助商</a><a href="news.html">公告与新闻</a><a href="history.html">赛事历史</a><a href="organization.html">赛会介绍</a>  <a href="top10.html">年度车手 TOP 10</a>
-</nav>
-    <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    </div>
   </header>
-  <main>
-    <section class="page-hero"><p class="eyebrow">OFFICIAL PARTNERS</p><h1>合作<span>伙伴</span></h1><p>感谢每一位合作伙伴对 CSDC 赛事的支持。</p></section>
-    <section class="section page-section"><div class="section-heading"><div><p class="eyebrow">SPONSORS & PARTNERS</p><h2>赞助商与合作伙伴</h2></div><span class="muted" id="sponsors-total"></span></div><div id="sponsors-list" class="sponsors-grid sponsors-grid-full"></div><p class="notice">赞助商名称、合作级别、Logo 和链接可在 <code>js/data.js</code> 的 <code>sponsors</code> 数组中维护。</p></section>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">OFFICIAL PARTNERS</p>
+        <h1>合作<span>伙伴</span></h1>
+        <p>感谢每一位合作伙伴对 CSDC 赛事硬件、场地与技术体系的支持。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SPONSORS &amp; PARTNERS</p>
+            <h2>赞助商与合作伙伴</h2>
+          </div>
+          <span class="muted" id="sponsors-total"></span>
+        </div>
+        <div id="sponsors-list" class="sponsors-grid-full"></div>
+        <p class="notice">欢迎赛车模拟器硬件、线下赛道及社区品牌与 CSDC 开展赛事合作，商务洽谈请联系赛会微信：L001AX（安心）。</p>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="index.html">CSDC<span> / </span></a><p>神力科莎虚拟漂移赛事 · 非官方社区赛事项目</p><span>© <span class="2022"></span> CSDC</span></footer>
+
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>神力科莎虚拟漂移赛事 · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="organization.html">赛会介绍</a>
+        <a href="history.html">赛事历史</a>
+        <a href="news.html">公告与新闻</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

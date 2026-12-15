@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const client = window.supabase?.createClient?.(window.CSDC_SUPABASE_URL, window.CSDC_SUPABASE_PUBLISHABLE_KEY);
+  const client = window.getCSDCSupabaseClient?.() || window.CSDCAuth?.client || null;
   const statusNames = {pending:'待审核',approved:'已通过',rejected:'已拒绝',cancelled:'已取消',published:'已发布',closed:'报名关闭',completed:'已结束'};
   let user = null, profile = null, driver = null, applications = [], busy = false;
   const fmt = v => v ? new Date(v).toLocaleString('zh-CN',{hour12:false}) : '待定';

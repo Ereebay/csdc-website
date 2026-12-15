@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const typeNames={vehicle_review:'车辆数据审核',registration:'分站报名',event:'分站赛事',season:'赛季',number_request:'车号申请'};
 const countNames={seasons:'赛季',events:'分站',registrations:'报名',vehicle_reviews:'车检',number_requests:'车号申请',season_numbers:'正式车号'};
-const client=window.supabase?.createClient?.(window.CSDC_SUPABASE_URL,window.CSDC_SUPABASE_PUBLISHABLE_KEY);
+const client=window.getCSDCSupabaseClient?.()||null;
 let running=false;
 const node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=String(text);return e;};
 function message(text,isError){const n=document.getElementById('admin-message');if(n){n.hidden=false;n.textContent=text;n.className='auth-message '+(isError?'auth-error':'auth-success');}}

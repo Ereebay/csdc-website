@@ -74,7 +74,7 @@
       const rows = [
         ['历史车手', mine.identity_name || '—'],
         ['绑定时间', dateText(mine.bound_at)],
-        ['设备资料编辑', mine.can_edit ? '已具备资格（下一阶段开放编辑入口）' : '账号未通过审核，暂不能编辑']
+        ['设备资料编辑', mine.can_edit ? '已具备资格（可在下方编辑并提交设备资料）' : '账号未通过审核，暂不能编辑']
       ];
       setDetails(rows);
       return;
@@ -117,14 +117,12 @@
     form.hidden = false;
   }
   async function init() {
-    if (!window.CSDC_SUPABASE_URL || !window.CSDC_SUPABASE_PUBLISHABLE_KEY
-      || !window.supabase?.createClient) {
+    const sharedClient = window.getCSDCSupabaseClient?.() || window.CSDCAuth?.client;
+    if (!sharedClient) {
       status.textContent = 'Supabase 未配置或尚未加载，请刷新页面。';
       return;
     }
-    client = window.CSDCAuth?.client || window.supabase.createClient(
-      window.CSDC_SUPABASE_URL, window.CSDC_SUPABASE_PUBLISHABLE_KEY
-    );
+    client = sharedClient;
     const {data:auth, error:authError} = await client.auth.getUser();
     if (authError) throw authError;
     if (!auth?.user) {

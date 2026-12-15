@@ -2,8 +2,8 @@
   'use strict';
   const url = window.CSDC_SUPABASE_URL;
   const key = window.CSDC_SUPABASE_PUBLISHABLE_KEY;
-  const configured = Boolean(url && key && window.supabase && typeof window.supabase.createClient === 'function');
-  const client = configured ? window.supabase.createClient(url, key) : null;
+  const client = window.getCSDCSupabaseClient ? window.getCSDCSupabaseClient() : null;
+  const configured = Boolean(url && key && client);
   const $ = (id) => document.getElementById(id);
   const message = (txt, error = false) => { const el = $('auth-message'); if (el) { el.textContent = txt; el.className = 'auth-message ' + (error ? 'auth-error' : 'auth-success'); el.hidden = !txt; } };
   const prettyError = (err) => {
@@ -106,6 +106,8 @@
       const username = $('reg-username').value.trim(); const displayName = $('reg-name').value.trim();
       const email = $('reg-email').value.trim(); const password = $('reg-password').value;
       if (!/^[a-zA-Z0-9_]{3,24}$/.test(username)) { message('用户名须为 3–24 位英文字母、数字或下划线。',true); return; }
+      const nameLength = Array.from(displayName).length;
+      if (nameLength < 2 || nameLength > 30) { message('昵称须为 2–30 个字符。',true); return; }
       if (password !== $('reg-confirm').value) { message('两次输入的密码不一致。',true); return; }
       setBusy(reg,true);
       try {

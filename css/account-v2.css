@@ -1,27 +1,192 @@
-/* Account v2: scoped styles; original site and auth styles remain unchanged */
-.auth-shell:has(.account-v2-sections){max-width:800px}
-.account-v2-sections{display:grid;gap:18px;margin:28px 0 22px}
-.account-v2-section{border-top:1px solid #36383c;padding-top:20px}
-.account-v2-section h2{font-size:19px;margin:0 0 12px;color:#fff}
-.account-v2-section h3{font-size:14px;margin:18px 0 10px}
-.account-v2-status{font-size:15px;font-weight:700;color:#fff}
-.account-v2-section .auth-field select{width:100%;background:#0d0e10;color:#fff;border:1px solid #424349;padding:12px;font:inherit;border-radius:3px}
-.account-v2-list{display:grid;gap:10px;font-size:13px}
-.account-v2-item{border:1px solid #34363b;background:#111316;padding:14px;line-height:1.8;overflow-wrap:anywhere}
-.account-v2-item strong{color:#fff}
-.account-v2-item small{display:block;color:#a8aab0;margin-top:4px}
-.account-v2-link{display:inline-block;padding:11px 15px;background:#e83a32;color:white!important;font-size:13px;font-weight:700}
-.account-v2-muted{color:#a8aab0}
-@media(max-width:650px){.account-v2-section h2{font-size:17px}}
+/* ==========================================================================
+   CSDC Personal Account Dashboard (account.html)
+   ========================================================================== */
 
-.season-number-entry{border:1px solid #383a3f;padding:16px;margin:12px 0;background:#17191d}.season-number-entry h3{margin:0 0 10px}.season-number-entry p{color:#c4c7cd;font-size:13px}.season-number-form{display:grid;gap:10px;max-width:360px}.season-number-form label{display:grid;gap:8px;font-size:13px}.season-number-form input{background:#0c0d10;border:1px solid #494b50;color:#fff;padding:11px;font:inherit}
+.auth-shell:has(.account-v2-sections) {
+  width: min(calc(100% - 2 * var(--gut)), 920px);
+}
 
-/* Rejected-account reapplication: isolated from approved-user change requests */
-.account-resubmit-section{border:1px solid #69302e;background:#191617;padding:20px;margin-top:26px}
-.account-resubmit-section h2{font-size:21px;color:#fff;margin:0 0 12px}
-.account-resubmit-reason{border-left:3px solid #e83a32;background:#231b1c;padding:13px 16px;margin:18px 0;overflow-wrap:anywhere}
-.account-resubmit-reason strong{font-size:13px;color:#ff7972}
-.account-resubmit-reason p{margin:9px 0 0;white-space:pre-wrap;line-height:1.65}
-.account-resubmit-section .auth-note{margin:5px 0 10px}
-.account-resubmit-section .auth-form{margin-top:14px}
-.account-resubmit-section[hidden]{display:none!important}
+.account-v2-sections {
+  display: grid;
+  gap: 24px;
+  margin: 28px 0 24px;
+}
+
+.account-v2-section {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+
+.account-v2-section h2 {
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+
+.account-v2-section h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 18px 0 10px;
+  color: var(--ink);
+}
+
+.account-v2-status {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.account-v2-list {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.account-v2-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 14px 16px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.account-v2-item strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.account-v2-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.account-v2-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: var(--radius);
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: var(--accent-ink) !important;
+  font-size: 15px;
+  font-weight: 600;
+  transition: transform 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.account-v2-link:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.account-v2-muted {
+  color: var(--muted);
+}
+
+.season-number-entry {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin: 12px 0;
+  background: var(--bg);
+}
+
+.season-number-entry h3 {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.season-number-entry p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+.season-number-form {
+  display: grid;
+  gap: 12px;
+  max-width: 380px;
+  margin-top: 12px;
+}
+
+.season-number-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.season-number-form input {
+  min-height: 44px;
+  background: var(--input);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 10px 14px;
+}
+
+.account-resubmit-section {
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.06);
+  padding: 20px;
+  margin-top: 24px;
+}
+
+.account-resubmit-section h2 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.account-resubmit-reason {
+  border-left: 3px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 14px 16px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+
+.account-resubmit-reason strong {
+  font-size: 14px;
+  color: var(--danger-ink);
+}
+
+.account-resubmit-reason p {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.account-resubmit-section .auth-note {
+  margin: 6px 0 10px;
+}
+
+.account-resubmit-section .auth-form {
+  margin-top: 14px;
+}
+
+.account-resubmit-section[hidden] {
+  display: none !important;
+}
+
+#logout-button {
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+}
+
+#logout-button:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+}

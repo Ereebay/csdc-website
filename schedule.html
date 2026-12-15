@@ -1,41 +1,93 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>赛程安排｜CSDC</title><link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/schedule-page.css?v=1.1.1">
-  <script src="js/data.js?v=1.1" defer></script><script src="js/app.js" defer></script>
-  <link rel="stylesheet" href="css/auth.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="CSDC 官方赛程安排 — 按赛季查看各分站时间、排位赛与追走赛赛程及赛道网盘链接。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <title>赛程安排｜CSDC</title>
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <link rel="stylesheet" href="css/schedule-page.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.0" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
-<link rel="stylesheet" href="css/site-nav.css">
-<script src="js/site-nav.js" defer></script>
-<script src="js/schedule-page.js?v=1.1" defer></script>
+  <script src="js/data.js?v=1.1" defer></script>
+  <script src="js/app.js?v=2.1" defer></script>
+  <script src="js/schedule-page.js?v=1.1" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
   <header class="site-header">
-    <a class="brand" href="index.html"><span>CSDC<small>Community Simulated Drift Competition</small></span></a>
-    <button class="menu-toggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
-    <nav class="nav"><a href="index.html">首页</a><a href="drivers.html">车手列表</a><a class="active" href="schedule.html">赛程安排</a><a href="resources.html">资源下载</a><a href="sponsors.html">赞助商</a>
-          <a href="top10.html">年度车手 TOP 10</a><a href="news.html">公告与新闻</a><a href="history.html">赛事历史</a><a href="organization.html">赛会介绍</a></nav>
-    <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="login.html">登录 / 注册</a>
+    </div>
   </header>
-  <main>
-    <section class="page-hero"><p class="eyebrow">CSDC · OFFICIAL CALENDAR</p><h1>赛程<span>安排</span></h1><p>按赛季查看各分站安排，切换排位赛与追走赛，获取赛事日期、地点和赛道资源。</p></section>
-    <section class="section page-section csdc-calendar" id="csdc-calendar">
-      <div class="cal-section-head">
-        <div><p class="eyebrow">SEASON CALENDAR</p><h2>年度赛程</h2></div>
-        <div class="cal-current-season" aria-label="当前赛季"><span class="cal-live-dot" aria-hidden="true"></span><div><span class="cal-current-caption">CURRENT SEASON · 当前赛季</span><span class="cal-current-main"><strong id="cal-current-year">2026 赛季</strong><span class="cal-current-state" id="cal-current-state">进行中</span></span></div></div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">CSDC · OFFICIAL CALENDAR</p>
+        <h1>赛程<span>安排</span></h1>
+        <p>按赛季查看各分站安排，切换排位赛与追走赛，获取赛事日期、地点和赛道资源。</p>
       </div>
-      <div class="cal-toolbar">
-        <div><p class="cal-years-label">选择赛季 / SELECT SEASON</p><div class="cal-year-buttons" id="cal-year-buttons" role="group" aria-label="选择查看年份"><button class="cal-year-button" type="button" aria-pressed="true">2026</button></div></div>
-        <span class="cal-year-hint" id="cal-year-summary">读取赛程中…</span>
+    </section>
+
+    <section class="section csdc-calendar" id="csdc-calendar">
+      <div class="wrap">
+        <div class="cal-section-head">
+          <div>
+            <p class="eyebrow">SEASON CALENDAR</p>
+            <h2>年度赛程</h2>
+          </div>
+          <div class="cal-current-season" aria-label="当前赛季">
+            <span class="cal-live-dot" aria-hidden="true"></span>
+            <div>
+              <span class="cal-current-caption">CURRENT SEASON · 当前赛季</span>
+              <span class="cal-current-main">
+                <strong id="cal-current-year">2026 赛季</strong>
+                <span class="cal-current-state" id="cal-current-state">进行中</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cal-toolbar">
+          <div>
+            <p class="cal-years-label">选择赛季 / SELECT SEASON</p>
+            <div class="cal-year-buttons" id="cal-year-buttons" role="group" aria-label="选择查看年份">
+              <button class="cal-year-button" type="button" aria-pressed="true">2026</button>
+            </div>
+          </div>
+          <span class="cal-year-hint" id="cal-year-summary">读取赛程中…</span>
+        </div>
+
+        <div id="cal-station-list" class="cal-station-list">
+          <div class="cal-empty"><h3>读取赛程中…</h3></div>
+        </div>
+
+        <p class="cal-note">赛程可能因赛事安排而调整，请以 CSDC 最新公告为准。开赛时刻尚未公布的比赛将显示“待公布”。</p>
       </div>
-      <div id="cal-station-list" class="cal-station-list"><div class="cal-empty"><h3>读取赛程中…</h3></div></div>
-      <p class="cal-note">赛程可能因赛事安排而调整，请以 CSDC 最新公告为准。开赛时刻尚未公布的比赛将显示“待公布”。</p>
     </section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="index.html">CSDC<span> / </span></a><p>神力科莎虚拟漂移赛事 · 非官方社区赛事项目</p><span>© <span class="2022"></span> CSDC</span></footer>
+
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>神力科莎虚拟漂移赛事 · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="registration.html">分站报名</a>
+        <a href="resources.html">资源下载</a>
+        <a href="news.html">公告与新闻</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

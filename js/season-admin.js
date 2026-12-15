@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const client=window.supabase?.createClient?.(window.CSDC_SUPABASE_URL,window.CSDC_SUPABASE_PUBLISHABLE_KEY);
+const client=window.getCSDCSupabaseClient?.()||null;
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
 const message=(s,err=false)=>{const e=$('admin-message');e.hidden=false;e.textContent=s;e.className='auth-message '+(err?'auth-error':'auth-success');};
 const fmt=d=>d?new Date(d).toLocaleString('zh-CN'):'—';

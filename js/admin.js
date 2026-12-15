@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const client = window.supabase?.createClient?.(window.CSDC_SUPABASE_URL, window.CSDC_SUPABASE_PUBLISHABLE_KEY);
+const client = window.getCSDCSupabaseClient ? window.getCSDCSupabaseClient() : null;
 // 一级导航与既有模块的唯一映射。保持原有 data-tab、事件监听与业务 RPC 不变。
 const adminTabGroups = Object.freeze({
   'user-directory':'users',users:'users',changes:'users',drivers:'users',
@@ -49,11 +49,11 @@ function renderUsers(){
   const buttons=[];
   if(u.role!=='admin'){
    if(u.account_status==='pending'){
-    buttons.push(['批准账号',()=>confirmRun('确认批准 '+display(u.username)+' 的账号？','admin_review_account',{p_user_id:u.id,p_action:'approve'},'primary')]);
-    buttons.push(['拒绝账号',()=>reasonRun('拒绝 '+display(u.username)+' 的账号','admin_review_account',{p_user_id:u.id,p_action:'reject'},'danger')]);
+    buttons.push(['批准账号',()=>confirmRun('确认批准 '+display(u.username)+' 的账号？','admin_review_account',{p_user_id:u.id,p_action:'approve'}),'primary']);
+    buttons.push(['拒绝账号',()=>reasonRun('拒绝 '+display(u.username)+' 的账号','admin_review_account',{p_user_id:u.id,p_action:'reject'}),'danger']);
    }
-   if(u.account_status==='approved')buttons.push(['停用账号',()=>confirmRun('确认停用该账号？','admin_review_account',{p_user_id:u.id,p_action:'suspend'},'danger')]);
-   if(u.account_status==='suspended')buttons.push(['恢复账号',()=>confirmRun('确认恢复该账号？','admin_review_account',{p_user_id:u.id,p_action:'restore'},'primary')]);
+   if(u.account_status==='approved')buttons.push(['停用账号',()=>confirmRun('确认停用该账号？','admin_review_account',{p_user_id:u.id,p_action:'suspend'}),'danger']);
+   if(u.account_status==='suspended')buttons.push(['恢复账号',()=>confirmRun('确认恢复该账号？','admin_review_account',{p_user_id:u.id,p_action:'restore'}),'primary']);
   }
   buttons.push(['修改昵称',()=>{const name=window.prompt('输入新的昵称（2–30 个字符）',u.display_name||'');if(name!==null)run('admin_set_display_name',{p_user_id:u.id,p_display_name:name.trim()});}]);
   buttons.push(['查看完整档案',()=>{
@@ -89,7 +89,7 @@ function renderUsers(){
   return c;
  }));
 }
-function renderChanges(){return grid((dashboard.profile_changes||[]).map(r=>card(display(r.username)+' · '+(r.field_name==='username'?'用户名':'昵称'),['申请：'+display(r.old_value)+' → '+display(r.new_value),'状态：'+display(statusText[r.status])+' · '+date(r.created_at),r.rejection_reason?'原因：'+r.rejection_reason:''],r.status==='pending'?[['批准',()=>confirmRun('确认批准这条资料修改申请？','admin_review_profile_change',{p_request_id:r.id,p_action:'approve'},'primary')],['拒绝',()=>reasonRun('拒绝资料修改申请','admin_review_profile_change',{p_request_id:r.id,p_action:'reject'},'danger')]]:[])));}
+function renderChanges(){return grid((dashboard.profile_changes||[]).map(r=>card(display(r.username)+' · '+(r.field_name==='username'?'用户名':'昵称'),['申请：'+display(r.old_value)+' → '+display(r.new_value),'状态：'+display(statusText[r.status])+' · '+date(r.created_at),r.rejection_reason?'原因：'+r.rejection_reason:''],r.status==='pending'?[['批准',()=>confirmRun('确认批准这条资料修改申请？','admin_review_profile_change',{p_request_id:r.id,p_action:'approve'}),'primary'],['拒绝',()=>reasonRun('拒绝资料修改申请','admin_review_profile_change',{p_request_id:r.id,p_action:'reject'}),'danger']]:[])));}
 // 历史资格恢复：只调用管理员权限保护的 RPC，不直接修改 drivers 表。
 function restoreDriver(d){
  if(!window.confirm('确认恢复 '+display(d.display_name||d.username)+'（@'+display(d.username)+'）之前已获批准的车手资格？\n这不会恢复已删除的赛季车号，也不会生成缴费记录。'))return;
@@ -121,7 +121,7 @@ function renderDrivers(){
   ];
   const actions=[];
   if(d.driver_status==='approved'){
-   actions.push(['撤销资格',()=>reasonRun('撤销车手资格','admin_set_driver_status',{p_user_id:d.user_id,p_action:'revoke'},'danger')]);
+   actions.push(['撤销资格',()=>reasonRun('撤销车手资格','admin_set_driver_status',{p_user_id:d.user_id,p_action:'revoke'}),'danger']);
   }else if(d.driver_status==='revoked'){
    if(d.account_status==='approved'){
     actions.push(['恢复资格',()=>restoreDriver(d),'primary']);
@@ -158,7 +158,7 @@ function renderEvents(){
  })));
  return wrap;
 }
-function renderRegistrations(){return grid((dashboard.registrations||[]).map(r=>card(display(r.username)+' · '+display(r.event_title),['报名状态：'+display(statusText[r.status]),'申请时间：'+date(r.created_at),r.rejection_reason?'原因：'+r.rejection_reason:''],r.status==='pending'?[['批准',()=>confirmRun('确认批准这条报名？','admin_review_registration',{p_registration_id:r.id,p_action:'approve'},'primary')],['拒绝',()=>reasonRun('拒绝报名','admin_review_registration',{p_registration_id:r.id,p_action:'reject'},'danger')]]:r.status==='approved'?[['取消报名',()=>reasonRun('取消已批准报名','admin_review_registration',{p_registration_id:r.id,p_action:'cancel'},'danger')],['强制删除',()=>window.CSDCForceDelete.open('registration',r.id),'danger']]:[['强制删除',()=>window.CSDCForceDelete.open('registration',r.id),'danger']])));}
+function renderRegistrations(){return grid((dashboard.registrations||[]).map(r=>card(display(r.username)+' · '+display(r.event_title),['报名状态：'+display(statusText[r.status]),'申请时间：'+date(r.created_at),r.rejection_reason?'原因：'+r.rejection_reason:''],r.status==='pending'?[['批准',()=>confirmRun('确认批准这条报名？','admin_review_registration',{p_registration_id:r.id,p_action:'approve'}),'primary'],['拒绝',()=>reasonRun('拒绝报名','admin_review_registration',{p_registration_id:r.id,p_action:'reject'}),'danger']]:r.status==='approved'?[['取消报名',()=>reasonRun('取消已批准报名','admin_review_registration',{p_registration_id:r.id,p_action:'cancel'}),'danger'],['强制删除',()=>window.CSDCForceDelete.open('registration',r.id),'danger']]:[['强制删除',()=>window.CSDCForceDelete.open('registration',r.id),'danger']])));}
 function renderLogs(){return grid((dashboard.admin_logs||[]).map(l=>card(display(l.action),['管理员：'+display(l.admin_username)+' · '+date(l.created_at),'目标用户：'+display(l.target_user_id),'目标赛事：'+display(l.target_event_id),'详情：'+JSON.stringify(l.details||{})])));}
 function render(){const stats=dashboard.stats||{};const metrics=[['用户总数','total_users'],['待审核账号','pending_users'],['资料申请','pending_changes'],['正式车手','approved_drivers'],['待审核报名','pending_registrations']];$('admin-stats').replaceChildren(...metrics.map(([name,key])=>{const n=el('div','admin-stat');n.append(el('strong','',stats[key]??0),el('span','',name));return n;}));updateAdminNavigation();const sections={users:renderUsers,changes:renderChanges,drivers:renderDrivers,events:renderEvents,registrations:renderRegistrations,logs:renderLogs};if(tab==='user-directory'){
   const root=$('admin-content');

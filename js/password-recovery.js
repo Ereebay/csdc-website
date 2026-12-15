@@ -8,9 +8,7 @@
     el.className = 'auth-message ' + (isError ? 'auth-error' : 'auth-success');
     el.hidden = !value;
   };
-  const url = window.CSDC_SUPABASE_URL;
-  const key = window.CSDC_SUPABASE_PUBLISHABLE_KEY;
-  const client = url && key && window.supabase?.createClient ? window.supabase.createClient(url, key) : null;
+  const client = window.getCSDCSupabaseClient ? window.getCSDCSupabaseClient() : null;
   const forgot = $('forgot-form');
   const reset = $('reset-form');
   if (!client) { show('Supabase 尚未正确配置，请联系网站管理员。', true); return; }
