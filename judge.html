@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-site-kind="gaming">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="description" content="CSDC 排位赛裁判打分工作台 — 独立人工录入、盲打防干扰、自动汇总平均分。">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+  <title>裁判打分台｜CSDC</title>
+  <link rel="stylesheet" href="css/tokens.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/site-nav.css?v=2.0">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/qualifying.css?v=1.0">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/brand-logo.js?v=2.1" defer></script>
+  <script src="js/site-nav.js?v=2.2" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script src="js/qualifying-core.js?v=1.0" defer></script>
+  <script src="js/qualifying-judge.js?v=1.0" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至正文</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <a class="auth-nav-link" data-auth-nav href="account.html">个人中心</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="qual-shell">
+    <p class="eyebrow">CSDC JUDGING WORKBENCH</p>
+    <h1>裁判打分台</h1>
+    <p class="qual-lead">排位赛独立人工打分入口。开启盲打保护时，提交本趟评分前不会显示其他裁判分数；系统仅汇总算术平均分，最终排名由裁判长人工确认后发布。</p>
+
+    <div id="judge-demo-bar" hidden></div>
+    <p id="judge-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+    <div id="judge-loading" class="qual-loading">正在核验裁判身份…</div>
+    <div id="judge-app" hidden></div>
+  </main>
+
+  <footer class="site-footer ground-inverse">
+    <div class="wrap site-footer-bar">
+      <a class="footer-brand" href="index.html" aria-label="CSDC 首页"><span>CSDC</span></a>
+      <p>Community Simulated Drift Competition · © 2022–<span class="year"></span> CSDC</p>
+      <div class="site-footer-links">
+        <a href="account.html">个人中心</a>
+        <a href="schedule.html">赛事安排</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

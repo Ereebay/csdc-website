@@ -231,4 +231,186 @@
 
   renderYears();
   renderStations();
+
+  /* ---------------- Embedded Official Qualifying Standings ---------------- */
+  const qualCore = window.CSDCQualifying;
+  const isQualDemo = (() => {
+    try { return new URLSearchParams(window.location.search).get('demo') === '1'; } catch (_) { return false; }
+  })();
+  let publishedQualEvents = [];
+  const qualResultsCache = new Map();
+  let qualAdapter = null;
+
+  function qEl(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function matchPublishedEvent(station) {
+    if (!publishedQualEvents.length) return null;
+    const roundKey = `${station.year} ROUND ${station.round}`;
+    const qItem = station.phases.qualifying;
+    const qDate = qItem && qItem.date ? String(qItem.date).replace(/\./g, '-') : '';
+    const venue = qItem ? extractVenue(qItem) : station.name;
+    return publishedQualEvents.find(ev => {
+      if (ev.round_label && String(ev.round_label).toUpperCase() === roundKey) return true;
+      const evTitle = String(ev.event_title || '');
+      if (venue && evTitle && (evTitle.includes(venue) || venue.includes(evTitle))) return true;
+      if (qDate && ev.event_date && String(ev.event_date).slice(0, 10) === qDate) return true;
+      return false;
+    }) || null;
+  }
+
+  function renderDemoBannerIfNeeded() {
+    if (!isQualDemo || document.getElementById('sched-qual-demo-banner')) return;
+    const calWrap = root.querySelector('.wrap');
+    if (!calWrap) return;
+    const banner = qEl('div', 'qual-demo-banner');
+    banner.id = 'sched-qual-demo-banner';
+    const info = qEl('div', 'qual-demo-info');
+    const title = qEl('div');
+    title.append(qEl('strong', '', '排位打分演示预览（赛程页联动）'), document.createTextNode(' · 展开 2026 第五站「排位赛」即可查看发布状态'));
+    info.append(title, qEl('span', '', '当总控台完成锁分并点击「正式发布」后，此处将自动展示官方排位榜。'));
+    const actions = qEl('div', 'qual-demo-actions');
+    const jLink = qEl('a', 'qual-demo-pill', '裁判打分台 ↗');
+    jLink.href = 'judge.html?demo=1';
+    const aLink = qEl('a', 'qual-demo-pill', '排位总控台 ↗');
+    aLink.href = 'admin.html?demo=1&tab=qualifying';
+    actions.append(jLink, aLink);
+    banner.append(info, actions);
+    const toolbar = calWrap.querySelector('.cal-toolbar');
+    if (toolbar) toolbar.before(banner);
+    else calWrap.prepend(banner);
+  }
+
+  function buildQualifyingTableBox(payload, isPendingDemo) {
+    const box = qEl('section', 'cal-qual-results');
+    const head = qEl('div', 'cal-qual-head');
+    head.append(qEl('h4', '', '官方排位赛成绩 / QUALIFYING STANDINGS'));
+    if (isPendingDemo) {
+      head.append(qEl('span', 'qual-status-pill is-warn', '演示中：尚未发布'));
+      box.append(head, qEl('p', 'cal-qual-meta', '演示提示：前往「排位总控台」补齐打分 → 锁定打分 → 点击「确认核对无误并正式发布」后，刷新本页即可在此查看正式排位榜。'));
+      return box;
+    }
+    const rows = Array.isArray(payload?.rows) ? payload.rows : [];
+    const sess = payload?.session || {};
+    const runCount = Math.max(1, Math.min(4, Number(sess.run_count) || 2));
+    head.append(qEl('span', 'qual-status-pill is-published', `已正式发布 · v${sess.published_version || 1}`));
+    box.append(head);
+
+    const wrap = qEl('div', 'qual-table-wrap');
+    const table = qEl('table', 'qual-table');
+    const thead = qEl('thead');
+    const hr = qEl('tr');
+    const cols = ['名次', '车号', '车手', '车型'];
+    for (let i = 1; i <= runCount; i++) cols.push(`Run ${i} 均分`);
+    cols.push('最高均分', '晋级状态');
+    for (const col of cols) hr.append(qEl('th', '', col));
+    thead.append(hr);
+
+    const tbody = qEl('tbody');
+    rows.forEach((row, idx) => {
+      const cutLine = (idx + 1) === Number(sess.cut_size) && idx + 1 < rows.length;
+      const tr = qEl('tr', cutLine ? 'is-cut-line' : '');
+      tr.append(
+        qEl('td', '', `#${row.rank}`),
+        qEl('td', '', row.driver_number ? `#${row.driver_number}` : '—'),
+        qEl('td', '', row.display_name || '—'),
+        qEl('td', '', row.car_model || '—')
+      );
+      const summaries = Array.isArray(row.run_summaries) ? row.run_summaries : [];
+      for (let i = 1; i <= runCount; i++) {
+        const hit = summaries.find(item => Number(item.run_number) === i);
+        tr.append(qEl('td', '', hit ? Number(hit.average).toFixed(2) : '—'));
+      }
+      tr.append(
+        qEl('td', '', row.best_score != null ? Number(row.best_score).toFixed(2) : '—'),
+        qEl('td', '', row.qualified_for_tandem ? '晋级追走' : '未晋级')
+      );
+      tbody.append(tr);
+    });
+    table.append(thead, tbody);
+    wrap.append(table);
+    box.append(wrap);
+    return box;
+  }
+
+  async function injectQualifyingForOpenStation() {
+    if (!qualCore || !qualAdapter || expandedRound == null || activePhase !== 'qualifying') return;
+    const station = (seasons.get(activeYear) || []).find(s => s.round === expandedRound);
+    if (!station) return;
+    const panel = document.getElementById(`cal-panel-${station.year}-${station.round}`);
+    const content = panel && panel.querySelector('.cal-phase-content');
+    if (!content) return;
+    content.querySelector('.cal-qual-results')?.remove();
+
+    const matched = matchPublishedEvent(station);
+    if (!matched) {
+      if (isQualDemo && station.year === 2026 && station.round === 5) {
+        content.append(buildQualifyingTableBox(null, true));
+      }
+      return;
+    }
+
+    try {
+      let data = qualResultsCache.get(matched.event_id);
+      if (!data) {
+        data = await qualAdapter.getPublicResults(matched.event_id);
+        qualResultsCache.set(matched.event_id, data);
+      }
+      if (!content.isConnected || !data?.published) return;
+      content.querySelector('.cal-qual-results')?.remove();
+      content.append(buildQualifyingTableBox(data, false));
+    } catch (_) {
+      /* fail silently on public schedule page */
+    }
+  }
+
+  const origRenderStations = renderStations;
+  renderStations = function () {
+    origRenderStations();
+    injectQualifyingForOpenStation();
+  };
+
+  // Re-wire listener hook cleanly via MutationObserver on stationHost so existing event handlers stay untouched
+  const qualObserver = new MutationObserver(() => {
+    if (expandedRound != null && activePhase === 'qualifying') {
+      const panel = document.getElementById(`cal-panel-${activeYear}-${expandedRound}`);
+      if (panel && !panel.querySelector('.cal-qual-results')) {
+        injectQualifyingForOpenStation();
+      }
+    }
+  });
+  qualObserver.observe(stationHost, { childList: true });
+
+  (async () => {
+    if (!qualCore) return;
+    if (isQualDemo) {
+      qualAdapter = qualCore.createAdapter({ demo: true });
+      renderDemoBannerIfNeeded();
+      try {
+        publishedQualEvents = await qualAdapter.listPublishedEvents();
+      } catch (_) { publishedQualEvents = []; }
+      activeYear = 2026;
+      expandedRound = 5;
+      activePhase = 'qualifying';
+      origRenderStations();
+      await injectQualifyingForOpenStation();
+      return;
+    }
+    const client = window.getCSDCSupabaseClient?.() || window.CSDCAuth?.client || null;
+    if (!client) return;
+    qualAdapter = qualCore.createAdapter({ demo: false, client });
+    try {
+      const list = await qualAdapter.listPublishedEvents();
+      if (Array.isArray(list)) {
+        publishedQualEvents = list;
+        injectQualifyingForOpenStation();
+      }
+    } catch (_) {
+      /* qualifying SQL optional until deployed */
+    }
+  })();
 })();

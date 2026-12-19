@@ -12,6 +12,7 @@
     if (/invalid login credentials/i.test(msg)) return '邮箱或密码错误，或者账号尚未完成邮箱验证。';
     if (/email not confirmed/i.test(msg)) return '请先打开邮箱完成验证，再登录。';
     if (/rate limit/i.test(msg)) return '请求过于频繁，请稍后再试。';
+    if (/failed to fetch|networkerror|load failed/i.test(msg)) return '无法连接到认证服务器，请检查网络连接（或 Supabase 服务状态）后重试。';
     return msg;
   };
   const setBusy = (form, busy) => { const btn = form?.querySelector('button[type="submit"]'); if (btn) btn.disabled = busy; };

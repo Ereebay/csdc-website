@@ -90,12 +90,38 @@
     }
     await loadChanges();
     const {data:registrations,error:regError} = await client.from('registrations').select('event_id,status,created_at,rejection_reason,events(title,event_date)').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);
+    let myQualMap = new Map();
+    try {
+      const {data:qRows, error:qErr} = await client.rpc('qualifying_get_my_results');
+      if (!qErr && Array.isArray(qRows)) {
+        myQualMap = new Map(qRows.map(item => [item.event_id, item]));
+      }
+    } catch (_) { /* qualifying SQL optional until deployed */ }
+    try {
+      const {data:jSessions, error:jErr} = await client.rpc('judge_list_my_sessions');
+      if (!jErr && Array.isArray(jSessions) && jSessions.length > 0) {
+        const judgeEntry = $('judge-entry');
+        if (judgeEntry) judgeEntry.hidden = false;
+      }
+    } catch (_) { /* qualifying SQL optional until deployed */ }
     if(regError) show('registration-history','读取失败：'+regError.message);
-    else renderList('registration-history',registrations||[],'暂无分站报名记录',r=>[
-      text(r.events?.title||'赛事 '+r.event_id),
-      '报名状态：'+(statusLabels[r.status]||r.status)+' · 申请时间：'+date(r.created_at),
-      ...(r.rejection_reason?['拒绝原因：'+r.rejection_reason]:[])
-    ]);
+    else renderList('registration-history',registrations||[],'暂无分站报名记录',r=>{
+      const q = myQualMap.get(r.event_id);
+      const lines = [
+        text(r.events?.title||'赛事 '+r.event_id),
+        '报名状态：'+(statusLabels[r.status]||r.status)+' · 申请时间：'+date(r.created_at),
+        ...(r.rejection_reason?['拒绝原因：'+r.rejection_reason]:[])
+      ];
+      if (q && q.rank != null) {
+        lines.push(`排位赛成绩：第 ${q.rank} 名 · 最高均分 ${Number(q.best_score || 0).toFixed(2)}${q.qualified_for_tandem ? '（晋级追走）' : ''}`);
+        if (Array.isArray(q.comments)) {
+          for (const c of q.comments) {
+            if (c.comment) lines.push(`Run ${c.run_number} 裁判简评：${c.comment}`);
+          }
+        }
+      }
+      return lines;
+    });
     $('change-field').addEventListener('change',ev=>{
       $('change-value').value=''; $('change-value').maxLength=ev.target.value==='username'?24:30;
       $('change-value').placeholder=ev.target.value==='username'?'3–24 位英文字母、数字或下划线':'2–30 个字符';

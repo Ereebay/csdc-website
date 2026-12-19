@@ -5,7 +5,7 @@ const client = window.getCSDCSupabaseClient ? window.getCSDCSupabaseClient() : n
 // 一级导航与既有模块的唯一映射。保持原有 data-tab、事件监听与业务 RPC 不变。
 const adminTabGroups = Object.freeze({
   'user-directory':'users',users:'users',changes:'users',drivers:'users',
-  seasons:'events',numbers:'events',events:'events',registrations:'events',inspection:'events','inspection-contacts':'events',
+  seasons:'events',numbers:'events',events:'events',registrations:'events',inspection:'events','inspection-contacts':'events',qualifying:'events',
   'top10-identities':'top10','top10-claims':'top10','top10-profiles':'top10','top10-years':'top10',
   logs:'system'
 });
@@ -191,6 +191,14 @@ function render(){const stats=dashboard.stats||{};const metrics=[['用户总数'
       root.replaceChildren(el('p','admin-empty','年度 TOP10 管理加载失败：'+(e.message||'未知错误')+'。请确认已执行第五阶段 SQL。'));
     }
   });
+}else if(tab==='qualifying'){
+  const root=$('admin-content');
+  if(!window.CSDCQualifyingAdmin){root.replaceChildren(el('p','admin-empty','排位赛打分管理模块未正确加载，请刷新页面。'));return;}
+  window.CSDCQualifyingAdmin.render(root,client,{demo:false}).catch(e=>{
+    if(document.querySelector('#admin-tabs [data-tab].active')?.dataset.tab===tab){
+      root.replaceChildren(el('p','admin-empty','排位赛打分管理加载失败：'+(e.message||'未知错误')));
+    }
+  });
 }else if(sections[tab])$('admin-content').replaceChildren(sections[tab]());else $('admin-content').replaceChildren();}
 async function load(clear=true){
  if(clear)msg('');
@@ -203,7 +211,23 @@ async function load(clear=true){
  }
  render();
 }
-async function init(){if(!client){$('admin-loading').textContent='Supabase 配置缺失。';return;}try{const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('login.html');return;}const isAdmin=await rpc('is_csdc_admin',{});if(!isAdmin){$('admin-loading').textContent='无管理员权限。';return;}await load();$('admin-loading').hidden=true;$('admin-app').hidden=false;document.querySelectorAll('#admin-tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{
+async function init(){
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('demo') === '1') {
+    $('admin-loading').hidden = true;
+    $('admin-app').hidden = false;
+    const statsEl = $('admin-stats'); if (statsEl) statsEl.hidden = true;
+    const navEl = document.querySelector('.admin-nav-hierarchy'); if (navEl) navEl.hidden = true;
+    const refreshEl = $('admin-refresh'); if (refreshEl) refreshEl.hidden = true;
+    const root = $('admin-content');
+    if (window.CSDCQualifyingAdmin) {
+      await window.CSDCQualifyingAdmin.render(root, null, { demo: true });
+    } else {
+      root.replaceChildren(el('p', 'admin-empty', '排位赛演示模块未正确加载，请刷新页面。'));
+    }
+    return;
+  }
+  if(!client){$('admin-loading').textContent='Supabase 配置缺失。';return;}try{const {data,error}=await client.auth.getUser();if(error||!data.user){location.replace('login.html');return;}const isAdmin=await rpc('is_csdc_admin',{});if(!isAdmin){$('admin-loading').textContent='无管理员权限。';return;}await load();$('admin-loading').hidden=true;$('admin-app').hidden=false;document.querySelectorAll('#admin-tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>{
   tab=b.dataset.tab;
   adminLastTabs[adminTabGroups[tab]]=tab;
   rememberAdminTab(tab);
