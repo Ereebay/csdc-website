@@ -104,6 +104,10 @@ ALTER TABLE public.qualifying_sessions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.qualifying_entries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.qualifying_judge_scores ENABLE ROW LEVEL SECURITY;
 
+REVOKE ALL ON TABLE public.qualifying_sessions FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.qualifying_entries FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON TABLE public.qualifying_judge_scores FROM PUBLIC, anon, authenticated;
+
 -- --------------------------------------------------------------------------
 -- 3. 内部辅助函数（审计日志兼容封装 + 裁判权限校验）
 -- --------------------------------------------------------------------------
@@ -118,12 +122,19 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
 BEGIN
-  IF to_regclass('public.operation_logs') IS NOT NULL THEN
+  IF to_regclass('public.admin_logs') IS NOT NULL THEN
+    BEGIN
+      INSERT INTO public.admin_logs (admin_id, action, target_user_id, target_event_id, details)
+      VALUES (auth.uid(), p_action, p_target_user_id, p_event_id, COALESCE(p_details, '{}'::jsonb));
+    EXCEPTION WHEN OTHERS THEN
+      -- 兼容不同环境的日志表字段差异，确保审计写入异常不阻断主流程
+      NULL;
+    END;
+  ELSIF to_regclass('public.operation_logs') IS NOT NULL THEN
     BEGIN
       INSERT INTO public.operation_logs (admin_id, action, target_event_id, target_user_id, details)
       VALUES (auth.uid(), p_action, p_event_id, p_target_user_id, COALESCE(p_details, '{}'::jsonb));
     EXCEPTION WHEN OTHERS THEN
-      -- 兼容不同版本的 operation_logs 字段差异，确保审计写入异常不阻断主流程
       NULL;
     END;
   END IF;
@@ -150,7 +161,7 @@ AS $$
     );
 $$;
 
-REVOKE ALL ON FUNCTION public.is_event_judge(uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.is_event_judge(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.is_event_judge(uuid) TO authenticated;
 
 -- --------------------------------------------------------------------------
@@ -250,7 +261,7 @@ AS $$
   ) t;
 $$;
 
-REVOKE ALL ON FUNCTION public.judge_list_my_sessions() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.judge_list_my_sessions() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.judge_list_my_sessions() TO authenticated;
 
 -- 5.2 获取裁判打分工作台数据（服务端强制执行盲打过滤）
@@ -360,7 +371,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.judge_get_session_sheet(uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.judge_get_session_sheet(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.judge_get_session_sheet(uuid) TO authenticated;
 
 -- 5.3 裁判提交单趟人工打分（服务端复算总分、禁止自评、锁分不可改）
@@ -500,7 +511,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.judge_submit_score(uuid, smallint, text, jsonb, numeric, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.judge_submit_score(uuid, smallint, text, jsonb, numeric, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.judge_submit_score(uuid, smallint, text, jsonb, numeric, text) TO authenticated;
 
 -- --------------------------------------------------------------------------
@@ -553,7 +564,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_list_qualifying_events() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_list_qualifying_events() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_list_qualifying_events() TO authenticated;
 
 -- 6.2 创建/更新分站排位配置、裁判名单与状态
@@ -665,7 +676,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_upsert_qualifying_session(uuid, text, smallint, text, jsonb, boolean, boolean, smallint, uuid[], uuid, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_upsert_qualifying_session(uuid, text, smallint, text, jsonb, boolean, boolean, smallint, uuid[], uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_upsert_qualifying_session(uuid, text, smallint, text, jsonb, boolean, boolean, smallint, uuid[], uuid, text) TO authenticated;
 
 -- 6.3 从已通过报名（及可选车检）名单同步排位发车名单（保留已有成绩不误删）
@@ -743,7 +754,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_sync_qualifying_entries(uuid, boolean) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_sync_qualifying_entries(uuid, boolean) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_sync_qualifying_entries(uuid, boolean) TO authenticated;
 
 -- 6.4 调整发车顺位或同分人工裁定顺序
@@ -793,7 +804,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_reorder_qualifying_entries(uuid, uuid[], text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_reorder_qualifying_entries(uuid, uuid[], text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_reorder_qualifying_entries(uuid, uuid[], text) TO authenticated;
 
 -- 6.5 获取管理总控全景数据（无盲打遮蔽，含全部裁判原始打分）
@@ -910,7 +921,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_get_qualifying_overview(uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_get_qualifying_overview(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_get_qualifying_overview(uuid) TO authenticated;
 
 -- 6.6 管理员/裁判长人工核对确认后原子发布正式排位成绩
@@ -1107,7 +1118,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_publish_qualifying_results(uuid, integer, uuid[], text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.admin_publish_qualifying_results(uuid, integer, uuid[], text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_publish_qualifying_results(uuid, integer, uuid[], text) TO authenticated;
 
 -- --------------------------------------------------------------------------
@@ -1136,7 +1147,7 @@ AS $$
   WHERE s.status = 'published';
 $$;
 
-REVOKE ALL ON FUNCTION public.qualifying_list_published_events() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.qualifying_list_published_events() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.qualifying_list_published_events() TO anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.qualifying_get_public_results(p_event_id uuid)
@@ -1189,7 +1200,7 @@ AS $$
   END;
 $$;
 
-REVOKE ALL ON FUNCTION public.qualifying_get_public_results(uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.qualifying_get_public_results(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.qualifying_get_public_results(uuid) TO anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.qualifying_get_my_results()
@@ -1227,7 +1238,7 @@ AS $$
     AND qe.published_rank IS NOT NULL;
 $$;
 
-REVOKE ALL ON FUNCTION public.qualifying_get_my_results() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.qualifying_get_my_results() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.qualifying_get_my_results() TO authenticated;
 
 COMMIT;

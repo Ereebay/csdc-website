@@ -68,7 +68,7 @@ draft（筹备配名单） ──▶ open（开放裁判打分） ──▶ lock
 - 显式 `REVOKE ALL ... FROM PUBLIC` 后按角色授予 `EXECUTE`。
 - 禁止自评：裁判提交 RPC 校验 `entry.user_id <> auth.uid()`，防止参赛裁判给自己打分。
 - 管理员 RPC 首行校验 `public.is_csdc_admin()`，发布带 `p_expected_version` 乐观并发保护。
-- 关键操作（配置、锁分、解锁重评、发布）写入现有 `operation_logs`（通过兼容捕获封装，确保字段差异不阻断业务）。
+- 关键操作（配置、锁分、解锁重评、发布）写入现有 `public.admin_logs`（通过兼容捕获封装，确保字段差异不阻断业务）。
 - CSV 导出对以 `=`、`+`、`-`、`@` 开头的单元格做前置转义，防止表格公式注入。
 
 ---
