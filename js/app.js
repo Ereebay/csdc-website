@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const scheduleListData = typeof schedule !== 'undefined' && Array.isArray(schedule) ? schedule : [];
   const newsListData = typeof news !== 'undefined' && Array.isArray(news) ? news : [];
   const sponsorListData = typeof sponsors !== 'undefined' && Array.isArray(sponsors) ? sponsors : [];
+  const podiumGalleryData = typeof podiumGallery !== 'undefined' && Array.isArray(podiumGallery) ? podiumGallery : [];
   const config = typeof scheduleConfig !== 'undefined' && scheduleConfig ? scheduleConfig : { currentSeason: 2026 };
 
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -213,6 +214,125 @@ document.addEventListener('DOMContentLoaded', () => {
             : `${chosen.date} · 单车走线评分`;
           phaseDetail.classList.add('is-swapping');
         }));
+      }
+    }
+  }
+
+  /* ---------------- 2.2 Homepage S3 Podium Showcase Gallery & Lightbox ---------------- */
+  const homePodiumGallery = document.getElementById('home-podium-gallery');
+  const homePodiumShowcase = document.getElementById('home-podium-showcase');
+  if (homePodiumGallery) {
+    if (!podiumGalleryData.length) {
+      if (homePodiumShowcase) homePodiumShowcase.hidden = true;
+    } else {
+      homePodiumGallery.textContent = '';
+      const lightbox = document.getElementById('podium-lightbox');
+      const lbImg = document.getElementById('podium-lightbox-img');
+      const lbRound = document.getElementById('podium-lightbox-round');
+      const lbTitle = document.getElementById('podium-lightbox-title');
+      const lbCaption = document.getElementById('podium-lightbox-caption');
+      const lbCounter = document.getElementById('podium-lightbox-counter');
+      const lbPrev = document.getElementById('podium-lightbox-prev');
+      const lbNext = document.getElementById('podium-lightbox-next');
+      const lbClose = document.getElementById('podium-lightbox-close');
+      let activeIndex = 0;
+      let lastTrigger = null;
+
+      const renderLightbox = idx => {
+        if (!lightbox || !lbImg || !podiumGalleryData.length) return;
+        activeIndex = (idx + podiumGalleryData.length) % podiumGalleryData.length;
+        const item = podiumGalleryData[activeIndex];
+        lbImg.src = item.image;
+        lbImg.alt = item.alt || `${item.round} ${item.station}`;
+        if (lbRound) lbRound.textContent = item.round || '';
+        if (lbTitle) lbTitle.textContent = item.station || '';
+        if (lbCaption) lbCaption.textContent = [item.subtitle, item.date].filter(Boolean).join(' · ');
+        if (lbCounter) lbCounter.textContent = `${activeIndex + 1} / ${podiumGalleryData.length}`;
+      };
+
+      const openLightbox = (idx, triggerEl) => {
+        if (!lightbox) return;
+        lastTrigger = triggerEl || null;
+        renderLightbox(idx);
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (lbClose) lbClose.focus();
+      };
+
+      const closeLightbox = () => {
+        if (!lightbox || lightbox.hidden) return;
+        lightbox.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+      };
+
+      podiumGalleryData.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'podium-gallery-card';
+        card.setAttribute('aria-label', `放大查看 ${item.round} ${item.station} 官方领奖台合影`);
+
+        const frame = document.createElement('div');
+        frame.className = 'podium-gallery-media';
+
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.alt || `${item.round} ${item.station}`;
+        img.width = 1280;
+        img.height = 720;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+
+        frame.append(img);
+
+        const meta = document.createElement('div');
+        meta.className = 'podium-gallery-meta';
+
+        const top = document.createElement('div');
+        top.className = 'podium-gallery-meta-top';
+        const roundEl = document.createElement('span');
+        roundEl.className = 'podium-gallery-round';
+        roundEl.textContent = item.round || '';
+        const dateEl = document.createElement('span');
+        dateEl.className = 'podium-gallery-date';
+        dateEl.textContent = item.date || '';
+        top.append(roundEl, dateEl);
+
+        const titleEl = document.createElement('strong');
+        titleEl.className = 'podium-gallery-station';
+        titleEl.textContent = item.station || '';
+
+        const bottom = document.createElement('div');
+        bottom.className = 'podium-gallery-meta-bottom';
+        const subEl = document.createElement('span');
+        subEl.className = 'podium-gallery-sub';
+        subEl.textContent = item.subtitle || '';
+        const zoomEl = document.createElement('span');
+        zoomEl.className = 'podium-gallery-zoom';
+        zoomEl.setAttribute('aria-hidden', 'true');
+        zoomEl.textContent = '查看大图 ↗';
+        bottom.append(subEl, zoomEl);
+
+        meta.append(top, titleEl, bottom);
+        card.append(frame, meta);
+
+        card.addEventListener('click', () => openLightbox(idx, card));
+        homePodiumGallery.appendChild(card);
+      });
+
+      if (lightbox) {
+        lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
+          el.addEventListener('click', closeLightbox);
+        });
+        if (lbClose) lbClose.addEventListener('click', closeLightbox);
+        if (lbPrev) lbPrev.addEventListener('click', () => renderLightbox(activeIndex - 1));
+        if (lbNext) lbNext.addEventListener('click', () => renderLightbox(activeIndex + 1));
+        document.addEventListener('keydown', ev => {
+          if (lightbox.hidden) return;
+          if (ev.key === 'Escape') closeLightbox();
+          else if (ev.key === 'ArrowLeft') renderLightbox(activeIndex - 1);
+          else if (ev.key === 'ArrowRight') renderLightbox(activeIndex + 1);
+        });
       }
     }
   }

@@ -169,3 +169,34 @@ const sponsors = [
 */
 ];
 
+/*
+ * 2026 S3 分站领奖台官方合影（用于首页赛程下方「分站领奖台精选」画廊）
+ * 后续补齐新分站合影时，将 16:9 图片放进 assets/podiums/ 并在此追加一条即可自动展示。
+ */
+const podiumGallery = [
+  {
+    round: "2026 ROUND 2",
+    station: "英国银石站",
+    subtitle: "Silverstone · 官方领奖台",
+    date: "2026.08.09",
+    image: "assets/podiums/2026-round2-silverstone.jpg",
+    alt: "CSDC 2026 S3 第 2 站英国银石站官方领奖台合影"
+  },
+  {
+    round: "2026 ROUND 3",
+    station: "浙江宁波四明山站",
+    subtitle: "Simingshan · 官方领奖台",
+    date: "2026.10.18",
+    image: "assets/podiums/2026-round3-simingshan.jpg",
+    alt: "CSDC 2026 S3 第 3 站浙江宁波四明山站官方领奖台合影"
+  },
+  {
+    round: "2026 ROUND 4",
+    station: "海南三亚站",
+    subtitle: "Sanya · 官方领奖台",
+    date: "2026.11.15",
+    image: "assets/podiums/2026-round4-sanya.jpg",
+    alt: "CSDC 2026 S3 第 4 站海南三亚站官方领奖台合影"
+  }
+];
+

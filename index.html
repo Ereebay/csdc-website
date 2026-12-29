@@ -13,13 +13,13 @@
   <title>CSDC 神力科莎漂移锦标赛 · 官网</title>
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="css/tokens.css?v=2.1">
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
   <link rel="stylesheet" href="css/site-nav.css?v=2.0">
   <script src="js/brand-logo.js?v=2.1" defer></script>
   <script src="js/site-nav.js?v=2.2" defer></script>
-  <script src="js/data.js" defer></script>
+  <script src="js/data.js?v=1.2" defer></script>
   <script src="js/top10-data.js" defer></script>
-  <script src="js/app.js?v=2.1" defer></script>
+  <script src="js/app.js?v=2.2" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.js" defer></script>
   <script src="js/supabase-config.js" defer></script>
   <script src="js/auth.js" defer></script>
@@ -101,6 +101,17 @@
           </a>
         </div>
         <div class="ts-rows" id="home-schedule" aria-live="polite"></div>
+
+        <div class="podium-showcase-block" id="home-podium-showcase">
+          <div class="podium-showcase-head">
+            <div>
+              <span class="podium-showcase-kicker">2026 S3 PODIUM ARCHIVE</span>
+              <h3 class="podium-showcase-title">分站领奖台瞬间</h3>
+            </div>
+            <span class="podium-showcase-hint">点击任意海报查看大图</span>
+          </div>
+          <div class="podium-gallery-grid" id="home-podium-gallery" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 
@@ -292,5 +303,27 @@
       </div>
     </div>
   </footer>
+
+  <div class="podium-lightbox" id="podium-lightbox" role="dialog" aria-modal="true" aria-labelledby="podium-lightbox-title" hidden>
+    <div class="podium-lightbox-backdrop" data-lightbox-close></div>
+    <div class="podium-lightbox-dialog">
+      <div class="podium-lightbox-bar">
+        <div class="podium-lightbox-meta">
+          <span class="podium-lightbox-round" id="podium-lightbox-round"></span>
+          <strong class="podium-lightbox-title" id="podium-lightbox-title"></strong>
+        </div>
+        <div class="podium-lightbox-actions">
+          <button class="podium-lightbox-btn" type="button" id="podium-lightbox-prev" aria-label="上一张领奖台海报">←</button>
+          <span class="podium-lightbox-counter" id="podium-lightbox-counter">1 / 3</span>
+          <button class="podium-lightbox-btn" type="button" id="podium-lightbox-next" aria-label="下一张领奖台海报">→</button>
+          <button class="podium-lightbox-btn podium-lightbox-close" type="button" id="podium-lightbox-close" aria-label="关闭大图预览">✕</button>
+        </div>
+      </div>
+      <figure class="podium-lightbox-stage">
+        <img id="podium-lightbox-img" src="" alt="">
+        <figcaption class="podium-lightbox-caption" id="podium-lightbox-caption"></figcaption>
+      </figure>
+    </div>
+  </div>
 </body>
 </html>

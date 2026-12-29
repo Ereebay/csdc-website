@@ -2124,3 +2124,322 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ================= HOMEPAGE S3 PODIUM ARCHIVE GALLERY & LIGHTBOX ================= */
+.podium-showcase-block {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.podium-showcase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+
+.podium-showcase-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.podium-showcase-title {
+  margin: 0;
+  font-size: clamp(19px, 1.8vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.podium-showcase-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.podium-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.podium-gallery-card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: inherit;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.podium-gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 222, 0, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+}
+
+.podium-gallery-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.podium-gallery-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #060709;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.podium-gallery-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s var(--ease);
+}
+
+.podium-gallery-card:hover .podium-gallery-media img {
+  transform: scale(1.018);
+}
+
+.podium-gallery-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px 16px 16px;
+}
+
+.podium-gallery-meta-top,
+.podium-gallery-meta-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.podium-gallery-round {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.podium-gallery-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.podium-gallery-station {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.podium-gallery-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.podium-gallery-zoom {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.podium-gallery-card:hover .podium-gallery-zoom,
+.podium-gallery-card:focus-visible .podium-gallery-zoom {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* Lightbox modal */
+.podium-lightbox[hidden] {
+  display: none;
+}
+
+.podium-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.podium-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 7, 10, 0.88);
+  backdrop-filter: blur(10px);
+}
+
+.podium-lightbox-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 100%);
+  max-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.podium-lightbox-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.podium-lightbox-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  min-width: 0;
+}
+
+.podium-lightbox-round {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.podium-lightbox-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.podium-lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.podium-lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 42px;
+  text-align: center;
+}
+
+.podium-lightbox-btn {
+  appearance: none;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.podium-lightbox-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.podium-lightbox-close:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.podium-lightbox-stage {
+  margin: 0;
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  overflow: auto;
+}
+
+.podium-lightbox-stage img {
+  display: block;
+  width: 100%;
+  max-height: 74svh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: #060709;
+}
+
+.podium-lightbox-caption {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .podium-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .podium-gallery-zoom {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 640px) {
+  .podium-showcase-block {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+  .podium-lightbox {
+    padding: 10px;
+  }
+  .podium-lightbox-bar {
+    padding: 10px 12px;
+  }
+  .podium-lightbox-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .podium-gallery-card,
+  .podium-gallery-media img,
+  .podium-gallery-zoom {
+    transition: none;
+  }
+  .podium-gallery-card:hover {
+    transform: none;
+  }
+  .podium-gallery-card:hover .podium-gallery-media img {
+    transform: none;
+  }
+}
